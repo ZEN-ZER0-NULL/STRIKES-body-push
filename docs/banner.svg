@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="STRIKES – Body Push App: kurze tägliche Bewegung mit Streaks">
+  <defs>
+    <pattern id="raster" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.6" fill="#313244"/>
+    </pattern>
+    <linearGradient id="verlauf" x1="0" x2="1">
+      <stop offset="0" stop-color="#1e1e2e"/>
+      <stop offset="1" stop-color="#181825"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#verlauf)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#raster)"/>
+  <!-- Logo: Fortschrittsring mit Blitz -->
+  <circle cx="200" cy="180" r="92" fill="none" stroke="#313244" stroke-width="16"/>
+  <path d="M200 88 a92 92 0 1 1 -80 46" fill="none" stroke="#a6e3a1" stroke-width="16" stroke-linecap="round"/>
+  <path d="M214 120 L170 190 h30 l-12 52 l46 -74 h-31 z" fill="#fab387"/>
+  <text x="330" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="6" fill="#cdd6f4">STRIKES</text>
+  <text x="334" y="240" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#a6adc8">Body Push App · tägliche Bewegung mit Streaks</text>
+  <rect x="334" y="266" width="470" height="38" rx="19" fill="none" stroke="#a6e3a1" stroke-width="2"/>
+  <text x="569" y="292" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2" fill="#a6e3a1">OFFLINE · OHNE TRACKING · OHNE SERVER</text>
+  <!-- Mini-Kalender: Streak -->
+  <g transform="translate(985 100) scale(0.85)">
+    <rect x="0" y="0" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="42" y="0" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="84" y="0" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="126" y="0" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="168" y="0" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="0" y="42" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="43" y="43" width="32" height="32" rx="8" fill="#3e3b39" stroke="#f9e2af" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="84" y="42" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="126" y="42" width="34" height="34" rx="8" fill="#a6e3a1"/>
+    <rect x="168" y="42" width="34" height="34" rx="8" fill="#313244"/>
+    <circle cx="185" cy="68" r="4" fill="#fab387"/>
+    <rect x="0" y="84" width="34" height="34" rx="8" fill="#313244"/>
+    <rect x="42" y="84" width="34" height="34" rx="8" fill="#313244"/>
+    <rect x="84" y="84" width="34" height="34" rx="8" fill="#313244"/>
+    <rect x="126" y="84" width="34" height="34" rx="8" fill="#313244"/>
+    <rect x="168" y="84" width="34" height="34" rx="8" fill="#313244"/>
+    <text x="101" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#fab387">🔥 9 Tage Streak</text>
+  </g>
+</svg>

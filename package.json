@@ -1,0 +1,13 @@
+{
+  "name": "strikes-body-push",
+  "version": "0.1.0",
+  "private": true,
+  "description": "STRIKES – Body Push App: kurze tägliche Bewegungsroutine mit Streaks, komplett lokal im Browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
