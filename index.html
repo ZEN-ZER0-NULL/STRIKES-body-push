@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta name="description" content="Kurze tägliche Bewegungsroutine mit Streaks. Offline, ohne Tracking.">
+  <title>STRIKES – Body Push App</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">⚡</span><div><strong>STRIKES</strong><small>Body Push App</small></div></div>
+    <div class="level-chip" id="levelChip" title="Level und Erfahrungspunkte"></div>
+  </header>
+
+  <main id="app">
+    <!-- Start -->
+    <section id="view-home" class="view active" aria-labelledby="h-home">
+      <h1 id="h-home" class="sr-only">Start</h1>
+      <div class="streak-banner card" id="streakBanner"></div>
+      <div class="card">
+        <h2>Heute</h2>
+        <div id="todayProgress" class="today"></div>
+        <button class="btn primary big" id="btnStart">Durchgang starten</button>
+        <button class="btn secondary big" id="btnMini">Mini-Modus (kurz)</button>
+        <p class="hint" id="miniHint"></p>
+      </div>
+      <div class="card">
+        <h2>Ablauf</h2>
+        <ol id="routineList" class="routine-list"></ol>
+      </div>
+      <div class="card xp-card">
+        <h2>Fortschritt</h2>
+        <div id="xpBox"></div>
+      </div>
+    </section>
+
+    <!-- Session -->
+    <section id="view-session" class="view" aria-live="polite">
+      <div class="session-top">
+        <span id="sesStepNo" class="muted"></span>
+        <button class="btn ghost small" id="btnAbort">Abbrechen</button>
+      </div>
+      <div class="progress"><div id="sesProgress"></div></div>
+      <div class="card session-card">
+        <p class="kicker" id="sesKicker"></p>
+        <h2 id="sesTitle"></h2>
+        <div id="sesFigure" class="fig-wrap"></div>
+        <p id="sesText" class="ses-text"></p>
+        <div class="timer" id="sesTimer">0:00</div>
+        <p id="sesSub" class="muted center"></p>
+      </div>
+      <div class="ses-controls">
+        <button class="btn secondary big" id="btnPause">Pause</button>
+        <button class="btn primary big" id="btnNext">Weiter</button>
+      </div>
+    </section>
+
+    <!-- Fertig -->
+    <section id="view-done" class="view">
+      <div class="card center done-card">
+        <div class="done-icon" aria-hidden="true">✓</div>
+        <h2 id="doneTitle">Geschafft</h2>
+        <p id="doneText"></p>
+        <div id="doneXp" class="done-xp"></div>
+        <div id="doneBadges"></div>
+        <button class="btn primary big" id="btnDoneHome">Zur Übersicht</button>
+      </div>
+    </section>
+
+    <!-- Kalender -->
+    <section id="view-calendar" class="view" aria-labelledby="h-cal">
+      <div class="card">
+        <div class="cal-head">
+          <button class="btn ghost icon" id="calPrev" aria-label="Vorheriger Monat">‹</button>
+          <h2 id="h-cal"></h2>
+          <button class="btn ghost icon" id="calNext" aria-label="Nächster Monat">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <ul class="legend">
+          <li><span class="dot full"></span>Tag vollständig</li>
+          <li><span class="dot mini"></span>Mini-Tag</li>
+          <li><span class="dot part"></span>Teilweise</li>
+        </ul>
+      </div>
+      <div class="card stats" id="statsBox"></div>
+    </section>
+
+    <!-- Erfolge -->
+    <section id="view-badges" class="view" aria-labelledby="h-badges">
+      <div class="card">
+        <h2 id="h-badges">Erfolge</h2>
+        <p class="hint">Alles wird nur auf diesem Gerät berechnet und gespeichert.</p>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+    </section>
+
+    <!-- Einstellungen -->
+    <section id="view-settings" class="view" aria-labelledby="h-set">
+      <div class="card">
+        <h2 id="h-set">Einstellungen</h2>
+        <form id="settingsForm" autocomplete="off"></form>
+      </div>
+      <div class="card">
+        <h2>Daten</h2>
+        <p class="hint">Daten liegen nur im Speicher dieses Browsers (localStorage). Kein Server, keine Cookies, kein Tracking.</p>
+        <button class="btn secondary big" id="btnExport">Sicherung exportieren</button>
+        <label class="btn secondary big file-btn">Sicherung importieren<input type="file" id="fileImport" accept="application/json" hidden></label>
+        <button class="btn danger big" id="btnReset">Alle Daten löschen</button>
+        <p class="hint" id="dataMsg" role="status"></p>
+      </div>
+      <div class="card">
+        <h2>Über</h2>
+        <p class="hint">Open Source. Übungsauswahl und Quellen: <code>docs/evidenz.md</code> im Repository. Die App ersetzt keine medizinische Beratung.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <button data-view="home" class="active"><span aria-hidden="true">🏠</span>Start</button>
+    <button data-view="calendar"><span aria-hidden="true">📅</span>Kalender</button>
+    <button data-view="badges"><span aria-hidden="true">🏅</span>Erfolge</button>
+    <button data-view="settings"><span aria-hidden="true">⚙️</span>Optionen</button>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/figures.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
