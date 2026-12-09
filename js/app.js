@@ -234,6 +234,9 @@ function renderStep(st) {
 }
 
 function updateTimer(st) {
+  const ring = $('ringFg');
+  if (ring) ring.style.strokeDashoffset = String(100 * Math.max(0, ses.remaining) / st.dur);
+  document.body.dataset.step = st.type;
   if (st.type === 'ex' && st.reps) {
     const done = Math.min(st.reps, Math.floor((st.dur - ses.remaining) / state.settings.secPerRep));
     $('sesTimer').innerHTML = `${fmt(ses.remaining)}<small>Wdh. ${Math.min(done + 1, st.reps)} / ${st.reps}</small>`;

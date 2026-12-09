@@ -212,3 +212,167 @@ body.paused .timer { color: var(--yellow); }
   .view.active { animation: none; }
   .breath-circle { transition: none !important; }
 }
+
+/* ======================================================================
+   Futuristische Ebene: Glas, Leuchtakzente, Aurora. Basis bleibt Mocha.
+   ====================================================================== */
+:root {
+  --glass: color-mix(in srgb, var(--mantle) 62%, transparent);
+  --glass-strong: color-mix(in srgb, var(--crust) 78%, transparent);
+  --line: color-mix(in srgb, var(--lavender) 16%, transparent);
+  --glow-green: 0 0 0 1px color-mix(in srgb, var(--green) 40%, transparent), 0 8px 28px -6px color-mix(in srgb, var(--green) 55%, transparent);
+  --glow-mauve: 0 0 24px -4px color-mix(in srgb, var(--mauve) 55%, transparent);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --radius: 22px;
+}
+
+body {
+  background:
+    radial-gradient(60vmax 50vmax at 10% -10%, color-mix(in srgb, var(--mauve) 22%, transparent), transparent 60%),
+    radial-gradient(50vmax 40vmax at 110% 20%, color-mix(in srgb, var(--blue) 16%, transparent), transparent 60%),
+    radial-gradient(60vmax 50vmax at 50% 120%, color-mix(in srgb, var(--teal) 12%, transparent), transparent 60%),
+    var(--crust);
+  background-attachment: fixed;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+  opacity: .35;
+}
+
+/* Kopfzeile */
+.topbar { background: var(--glass-strong); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line); }
+.logo { background: none; border-radius: 12px; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--green) 45%, transparent)); }
+.brand strong { font-size: 1.05rem; letter-spacing: .32em; background: linear-gradient(90deg, var(--text), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand small { letter-spacing: .14em; text-transform: uppercase; font-size: .66rem; }
+.level-chip { background: var(--glass); border: 1px solid color-mix(in srgb, var(--mauve) 35%, transparent); box-shadow: var(--glow-mauve); }
+.level-chip span, .level-chip small { font-family: var(--mono); }
+
+/* Karten */
+.card {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--surface0) 45%, transparent), var(--glass) 40%);
+  backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent), 0 20px 40px -24px #000;
+}
+h2 { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--subtext0); }
+h3 { font-size: .72rem; letter-spacing: .2em; color: var(--overlay0); }
+
+/* Buttons */
+.btn { border-radius: 16px; letter-spacing: .02em; }
+.btn.primary { background: linear-gradient(135deg, var(--green), var(--teal)); box-shadow: var(--glow-green); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.secondary { background: color-mix(in srgb, var(--surface0) 70%, transparent); border: 1px solid var(--line); }
+.btn.ghost { border-color: var(--line); background: color-mix(in srgb, var(--surface0) 30%, transparent); }
+
+/* Streak-Banner */
+.streak-banner, .streak-banner.done {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--peach) 16%, transparent), color-mix(in srgb, var(--mauve) 10%, transparent) 55%, var(--glass));
+  border: 1px solid color-mix(in srgb, var(--peach) 30%, transparent);
+}
+.streak-banner.done { background: linear-gradient(135deg, color-mix(in srgb, var(--green) 16%, transparent), color-mix(in srgb, var(--teal) 10%, transparent) 55%, var(--glass)); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.streak-banner::after {
+  content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--peach) 25%, transparent); box-shadow: 0 0 60px color-mix(in srgb, var(--peach) 18%, transparent);
+}
+.streak-banner.done::after { border-color: color-mix(in srgb, var(--green) 25%, transparent); box-shadow: 0 0 60px color-mix(in srgb, var(--green) 18%, transparent); }
+.streak-num b { font-family: var(--mono); font-size: 3.6rem; font-weight: 800; background: linear-gradient(180deg, var(--text), var(--peach)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--peach) 35%, transparent)); }
+.streak-banner.done .streak-num b { background-image: linear-gradient(180deg, var(--text), var(--green)); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--green) 35%, transparent)); }
+.streak-num span:last-child { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; color: var(--subtext0); }
+
+.pass { font-family: var(--mono); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface0) 50%, transparent); }
+.pass.on { background: linear-gradient(135deg, var(--green), var(--teal)); box-shadow: 0 0 16px -2px color-mix(in srgb, var(--green) 60%, transparent); border-color: transparent; }
+
+.routine-list li { background: color-mix(in srgb, var(--crust) 55%, transparent); border: 1px solid var(--line); }
+.mini-fig { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--blue) 14%, transparent), color-mix(in srgb, var(--crust) 60%, transparent)); border: 1px solid var(--line); }
+
+.progress { background: color-mix(in srgb, var(--surface0) 60%, transparent); height: 6px; }
+.progress > div { background: linear-gradient(90deg, var(--teal), var(--blue), var(--mauve)); box-shadow: 0 0 12px color-mix(in srgb, var(--blue) 60%, transparent); }
+
+/* Figuren mit leichtem Leuchten */
+.figure .limb { stroke: var(--text); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--lavender) 45%, transparent)); }
+.figure .limb.active { stroke: var(--peach); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--peach) 70%, transparent)); }
+.figure .head { fill: var(--text); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--lavender) 50%, transparent)); }
+.figure .ground { stroke: color-mix(in srgb, var(--blue) 40%, transparent); }
+.figure .prop { fill: color-mix(in srgb, var(--blue) 25%, var(--surface1)); }
+
+/* Session: Bühne mit Fortschrittsring */
+.kicker { font-family: var(--mono); letter-spacing: .24em; color: var(--teal); }
+.session-card h2 { font-size: 1.25rem; letter-spacing: .01em; text-transform: none; color: var(--text); }
+.fig-stage { position: relative; width: min(270px, 64vw, 36vh); aspect-ratio: 1; margin: 6px auto 0; display: grid; place-items: center; }
+.fig-stage .fig-wrap { width: 84%; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--blue) 16%, transparent), color-mix(in srgb, var(--crust) 70%, transparent) 70%); border-radius: 50%; border: 1px solid var(--line); overflow: hidden; }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 2.6; }
+.ring-bg { stroke: color-mix(in srgb, var(--surface1) 70%, transparent); }
+.ring-fg { stroke: url(#ringGrad); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .25s linear; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--blue) 70%, transparent)); }
+.timer { font-family: var(--mono); font-weight: 700; letter-spacing: .04em; background: linear-gradient(180deg, var(--text), var(--lavender)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.timer small { font-family: var(--mono); -webkit-text-fill-color: var(--subtext0); letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+body.paused .timer { background-image: linear-gradient(180deg, var(--yellow), var(--peach)); }
+.breath-circle { background: radial-gradient(circle, color-mix(in srgb, var(--teal) 45%, transparent), color-mix(in srgb, var(--blue) 15%, transparent)); border: 2px solid var(--teal); box-shadow: 0 0 30px color-mix(in srgb, var(--teal) 45%, transparent), inset 0 0 20px color-mix(in srgb, var(--teal) 35%, transparent); }
+.breath span { font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+.fig-stage .breath { border-radius: 50%; overflow: hidden; }
+.fig-stage .breath-circle { width: 30%; }
+.fig-stage .breath-circle.grow { transform: scale(2.4); }
+
+/* Fertig */
+.done-icon { background: linear-gradient(135deg, var(--green), var(--teal)); box-shadow: 0 0 0 8px color-mix(in srgb, var(--green) 12%, transparent), 0 0 40px color-mix(in srgb, var(--green) 50%, transparent); }
+.done-xp { font-family: var(--mono); background: linear-gradient(90deg, var(--mauve), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.done-xp b { -webkit-text-fill-color: var(--text); }
+
+/* Kalender */
+.cal-head h2 { text-transform: none; letter-spacing: .04em; font-size: 1.05rem; color: var(--text); }
+.cal-wd { font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; font-size: .7rem; }
+.cal-day { font-family: var(--mono); background: color-mix(in srgb, var(--crust) 55%, transparent); border: 1px solid var(--line); }
+.cal-day.full { background: linear-gradient(135deg, var(--green), var(--teal)); border-color: transparent; box-shadow: 0 0 14px -3px color-mix(in srgb, var(--green) 65%, transparent); }
+.cal-day.mini { box-shadow: 0 0 12px -4px color-mix(in srgb, var(--yellow) 60%, transparent); }
+.stat-grid div { background: color-mix(in srgb, var(--crust) 55%, transparent); border: 1px solid var(--line); }
+.stat-grid b { font-family: var(--mono); color: var(--lavender); }
+
+/* Erfolge */
+.badge { background: color-mix(in srgb, var(--crust) 55%, transparent); border-color: var(--line); }
+.badge.got, .badge.new { border-color: color-mix(in srgb, var(--yellow) 40%, transparent); box-shadow: 0 0 18px -8px color-mix(in srgb, var(--yellow) 70%, transparent); }
+.badge.level { border-color: color-mix(in srgb, var(--mauve) 45%, transparent); box-shadow: var(--glow-mauve); }
+
+/* Einstellungen */
+.field { border-bottom-color: var(--line); }
+.num input { font-family: var(--mono); background: color-mix(in srgb, var(--crust) 60%, transparent); border-color: var(--line); }
+.step { background: color-mix(in srgb, var(--surface0) 70%, transparent); border: 1px solid var(--line); }
+.toggle input:checked + i { background: linear-gradient(135deg, var(--green), var(--teal)); box-shadow: 0 0 12px -2px color-mix(in srgb, var(--green) 60%, transparent); }
+.ex-set { background: color-mix(in srgb, var(--crust) 50%, transparent); border: 1px solid var(--line); }
+.chip span { border: 1px solid var(--line); background: color-mix(in srgb, var(--surface0) 50%, transparent); }
+.chip input:checked + span { background: linear-gradient(135deg, var(--mauve), var(--blue)); }
+
+/* Tabbar als schwebende Glasleiste */
+.tabbar {
+  left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); padding-bottom: 0;
+  border-radius: 22px; border: 1px solid var(--line);
+  background: var(--glass-strong); backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 16px 40px -12px #000;
+}
+.tabbar button { position: relative; text-transform: uppercase; letter-spacing: .1em; font-size: .64rem; }
+.tabbar button.active { color: var(--text); }
+.tabbar button.active::before {
+  content: ''; position: absolute; top: 8px; width: 44px; height: 32px; border-radius: 12px; z-index: -1;
+  background: color-mix(in srgb, var(--mauve) 22%, transparent); box-shadow: 0 0 16px -2px color-mix(in srgb, var(--mauve) 60%, transparent);
+}
+body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px); }
+.ses-controls { background: linear-gradient(transparent, var(--crust) 35%); }
+
+@media (min-width: 900px) {
+  .tabbar { left: 50%; right: auto; bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-fg { transition: none; }
+}
+.fig-stage .fig-label { display: none; }
+.fig-stage .breath-circle { width: 42%; }
+.fig-stage .breath-circle.grow { transform: scale(1.85); }
+.done-card h2 { text-transform: none; letter-spacing: .01em; font-size: 1.3rem; color: var(--text); }
+.streak-banner::after { right: -110px; top: -110px; width: 240px; height: 240px; opacity: .7; }
+@media (min-width: 900px) { #view-home.active { align-items: start; } }

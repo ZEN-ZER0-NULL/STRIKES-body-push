@@ -1,6 +1,6 @@
 // Service Worker: speichert alle Dateien lokal, damit die App offline läuft.
 // Es werden nur Anfragen an die eigene Herkunft bedient, keine externen Requests.
-const CACHE = 'strikes-v3';
+const CACHE = 'strikes-v4';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './js/data.js', './js/audio.js', './js/figures.js', './js/app.js',
