@@ -381,3 +381,7 @@ body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px
 .tabbar .ti { width: 24px; height: 24px; transition: transform .2s ease, filter .2s ease; }
 .tabbar button.active .ti { color: var(--lavender); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mauve) 80%, transparent)); transform: translateY(-1px); }
 .tabbar button:not(.active):hover .ti { color: var(--subtext1); }
+
+/* Kugelhantel */
+.figure .kb { fill: color-mix(in srgb, var(--mauve) 55%, var(--surface1)); stroke: var(--mauve); stroke-width: 2; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--mauve) 60%, transparent)); }
+.figure .kb-handle { fill: none; stroke: var(--mauve); stroke-width: 3.5; stroke-linecap: round; }

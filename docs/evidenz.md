@@ -31,6 +31,9 @@ Stand der Recherche: Dezember 2026.
 | Zehen anheben | aus | [Belegt] als Teil des Otago-Programms | [2], [3], [4] |
 | Wandsitz, 30 s | an | [Belegt] für isometrisches Training, für den Wandsitz wenige Studien | [5] |
 | Liegestütz an der Wand | aus | [Indirekt] | [6] |
+| Kreuzheben mit Kugelhantel (Hüftbeuge) | aus (Kugelhantel-Block) | [Indirekt], niedrige Sicherheit | [13], [14], [15], [16] |
+| Rudern einarmig mit Abstützung | aus (Kugelhantel-Block) | [Indirekt], niedrige Sicherheit | [13], [14], [17] |
+| Goblet Squat | aus | [Indirekt], sehr niedrige Sicherheit | [13], [14] |
 | Atemübung, ca. 60 s, ~6 Atemzüge/Min | an | [Belegt] für akute Effekte auf die Herzratenvariabilität | [7] |
 | 2–3 Wiederholungen Reserve | Regel | [Belegt] | [8], [9] |
 
@@ -64,6 +67,26 @@ Kniebeuge, Wadenheben, seitliches Abspreizen, Ferse zum Gesäß und Zehenheben e
 
 Direkte Studien, die Wandliegestütze isoliert untersuchen, wurden nicht gefunden. Belegt ist nur, dass Liegestütze bei vergleichbarer Muskelaktivität ähnliche Kraftzuwächse erzeugen wie Bankdrücken: RCT mit 30 trainierten Studierenden (6RM-Bankdrücken vs. 6RM-Liegestütz mit elastischem Band vs. Kontrolle) [6]. **[Indirekt]**
 Schwächen: kleine Stichprobe, andere Übungsvariante (Boden, mit Band), junge trainierte Population. Deshalb ist die Übung nur optional und standardmäßig deaktiviert.
+
+### Kugelhantel-Block (optional, standardmäßig aus)
+
+Ziel des Blocks ist die Kräftigung der Rückenstrecker und der oberen Rückenmuskulatur mit einer Kugelhantel (Voreinstellung 12 kg). Ausgewählt wurden nur langsame, kontrollierte Übungen ohne Schwung und ohne Rotation.
+
+- **Netzwerk-Meta-Analyse zu Bewegungsformen bei chronischem Kreuzschmerz [13]:** 89 Studien, 5.578 Erwachsene mit unspezifischem chronischem Kreuzschmerz (≥ 12 Wochen). Krafttraining (12 Studien, 472 Personen) senkte Schmerz (SMD −1,14; 95 %-KI −1,86 bis −0,42) und verbesserte die Funktion (SMD −1,14; −1,71 bis −0,56) gegenüber Kontrollen. Rumpfkraft: kein signifikanter Effekt (SMD 0,18; −0,27 bis 0,64; nur 4 Studien). GRADE-Sicherheit für alle Endpunkte niedrig, hohe Heterogenität; zu dem Artikel wurde 2020 eine Expression of Concern veröffentlicht. **[Belegt]** für Krafttraining allgemein, **[Indirekt]** für die konkreten Übungen.
+- **Scoping-Review zu Kugelhantel-Training [14]:** 99 Publikationen, davon 68 Studien, überwiegend junge, gesunde Erwachsene. Effekte auf Kraft und Funktion meist trivial bis klein; die Autoren bewerten die Empfehlungsstärke als schwach und die Studien als überwiegend klein und methodisch schwach. 3 Fallberichte zu Verletzungen. **[Belegt]**, aber schwache Datenlage.
+- **RCT Kugelhantel-Training bei Beschäftigten mit Muskel-Skelett-Beschwerden [15]:** 40 Erwachsene (Mittelwert 44 Jahre, 85 % Frauen), 8 Wochen, 3-mal pro Woche. Kreuzschmerz −1,4 Punkte (0–10; 95 %-KI −2,7 bis −0,02), Nacken-/Schulterschmerz −2,1 (−3,7 bis −0,4), Rumpfstreckkraft gestiegen. **Einschränkung:** Das Programm war ballistisch (mit Schwung); das ist nicht dieselbe Übung wie die langsame Hüftbeuge in der App. **[Indirekt]**
+- **RCT Kreuzheben vs. Motor-Control-Training bei wiederkehrendem Kreuzschmerz [16]:** 70 Erwachsene, 8 Wochen, 12 Einheiten. Schmerz besserte sich in beiden Gruppen ohne Unterschied; bei der Aktivität war das Motor-Control-Training überlegen. **[Belegt]** für die Durchführbarkeit von Kreuzheben bei dieser Population, kein Beleg für Überlegenheit.
+- **RCT spezifisches Krafttraining bei Nackenmuskelschmerz [17]:** 48 berufstätige Frauen, 10 Wochen. Spezifisches Krafttraining der Nacken- und Schultermuskulatur mit Kurzhanteln brachte deutliche, anhaltende Verbesserungen, allgemeines Ausdauertraining nur kleine. **[Belegt]** für das Programm; dass einarmiges Rudern Teil davon war, wurde in dieser Recherche nicht im Volltext geprüft **[Trainingswissen]**.
+
+**Bewertung:** Es gibt keine Studie, die genau diese drei Übungen mit 12 kg untersucht. Die Auswahl ist eine begründete Übertragung aus Studien zu Krafttraining und Kreuzheben, keine direkte Evidenz. Deshalb ist der Block standardmäßig aus.
+
+**Ausführung und Sicherheit:**
+- Kreuzheben als Hüftbeuge aus dem Stand mit Hantel bis Kniehöhe, nicht vom Boden; gerader Rücken, Bewegung kommt aus der Hüfte. **[Trainingswissen]**
+- Rudern mit einer Hand am Ergometer oder an der Wand; Schultern bleiben waagerecht, damit der Rumpf nicht rotiert. **[Trainingswissen]**
+- Goblet Squat nur so tief, wie der Rücken gerade bleibt; standardmäßig aus, weil kein Halt möglich ist und die Datenlage am schwächsten ist.
+- Mit Gewicht in den Händen fehlt bei Kreuzheben und Goblet Squat der Halt. Deshalb ist der Block in den Einstellungen getrennt abschaltbar.
+
+**Nicht aufgenommen:** Swings, Cleans, Snatches (ballistisch, hohe Spitzenbelastung der Lendenwirbelsäule; [14] berichtet 3195 N Kompression beim einarmigen Swing mit 16 kg), Turkish Get-up und Windmill (Rotation), Überkopfdrücken (begünstigt Hohlkreuz und Pressatmung).
 
 ### Atemübung zum Abschluss
 
@@ -105,5 +128,11 @@ Bei schwerem Krafttraining mit Luftanhalten steigt der arterielle Blutdruck star
 10. Wang C, Kim SM. The Otago Exercise Program's effect on fall prevention: a systematic review and meta-analysis. *Front Public Health.* 2025;13:1522952. DOI: [10.3389/fpubh.2025.1522952](https://doi.org/10.3389/fpubh.2025.1522952)
 11. MacDougall JD, et al. Arterial blood pressure response to heavy resistance exercise. *J Appl Physiol.* 1985;58(3):785–790. PubMed: [3980383](https://pubmed.ncbi.nlm.nih.gov/3980383/) (DOI in dieser Recherche nicht verifiziert)
 12. Paluch AE, et al. Resistance exercise training in individuals with and without cardiovascular disease: 2023 update. A scientific statement from the American Heart Association. *Circulation.* 2024;149(3):e217–e231. DOI: [10.1161/CIR.0000000000001189](https://doi.org/10.1161/CIR.0000000000001189)
+
+13. Owen PJ, Miller CT, Mundell NL, et al. Which specific modes of exercise training are most effective for treating low back pain? Network meta-analysis. *Br J Sports Med.* 2020;54(21):1279–1287. DOI: [10.1136/bjsports-2019-100886](https://doi.org/10.1136/bjsports-2019-100886) (Expression of Concern 2020)
+14. Meigh NJ, Keogh JWL, Schram B, Hing WA. Kettlebell training in clinical practice: a scoping review. *BMC Sports Sci Med Rehabil.* 2019;11:19. DOI: [10.1186/s13102-019-0130-z](https://doi.org/10.1186/s13102-019-0130-z)
+15. Jay K, et al. Kettlebell training for musculoskeletal and cardiovascular health: a randomized controlled trial. *Scand J Work Environ Health.* 2011;37(3):196–203. DOI: [10.5271/sjweh.3136](https://doi.org/10.5271/sjweh.3136)
+16. Aasa B, et al. RCT: individualisiertes Low-Load-Motor-Control-Training vs. High-Load-Lifting (Kreuzheben) bei wiederkehrendem Kreuzschmerz (Originaltitel in dieser Recherche nicht verifiziert). *J Orthop Sports Phys Ther.* 2015;45(2):77–85. DOI: [10.2519/jospt.2015.5021](https://doi.org/10.2519/jospt.2015.5021)
+17. Andersen LL, Kjaer M, Søgaard K, Hansen L, Kryger AI, Sjøgaard G. Effect of two contrasting types of physical exercise on chronic neck muscle pain. *Arthritis Rheum.* 2008;59:84–91. DOI: [10.1002/art.23256](https://doi.org/10.1002/art.23256)
 
 Preprints wurden nicht verwendet.

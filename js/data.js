@@ -54,6 +54,30 @@ const EXERCISES = [
     mode: 'reps', reps: 10, sides: false, figure: 'wallpush', defaultOn: false,
     evidence: 'pushup',
   },
+  // Optionaler Kugelhantel-Block (block: 'kb'). Nur aktiv, wenn kbMode eingeschaltet ist.
+  {
+    id: 'kb_kreuzheben',
+    name: 'Kreuzheben mit Kugelhantel',
+    text: 'Kugelhantel mit beiden Händen vor den Oberschenkeln halten, Knie leicht gebeugt. Mit geradem Rücken die Hüfte nach hinten schieben, bis die Hantel etwa auf Kniehöhe ist, dann durch Strecken der Hüfte aufrichten.',
+    mode: 'reps', reps: 8, sides: false, figure: 'kbhinge', defaultOn: true, block: 'kb',
+    evidence: 'kb',
+  },
+  {
+    id: 'kb_rudern',
+    name: 'Rudern einarmig mit Abstützung',
+    text: 'Eine Hand an Ergometer oder Wand, Oberkörper mit geradem Rücken nach vorn neigen. Die Kugelhantel mit dem anderen Arm zur Hüfte ziehen, Schultern bleiben waagerecht, dann langsam absenken.',
+    mode: 'reps', reps: 8, sides: true, figure: 'kbrow', defaultOn: true, block: 'kb',
+    switchText: 'Hand am Halt wechseln. Jetzt der rechte Arm.',
+    sideWord: 'Arm',
+    evidence: 'kb',
+  },
+  {
+    id: 'kb_goblet',
+    name: 'Goblet Squat',
+    text: 'Kugelhantel mit beiden Händen vor der Brust halten, Füße etwas breiter als hüftbreit. Mit aufrechtem Oberkörper in die Hocke gehen, nur so tief, wie der Rücken gerade bleibt, dann aufrichten.',
+    mode: 'reps', reps: 8, sides: false, figure: 'kbgoblet', defaultOn: false, block: 'kb',
+    evidence: 'kb',
+  },
 ];
 
 const DEFAULT_SETTINGS = {
@@ -65,6 +89,8 @@ const DEFAULT_SETTINGS = {
   breathSeconds: 60,
   breathIn: 4,
   breathOut: 6,
+  kbMode: false,
+  kbWeight: 12,
   sound: true,
   voice: true,
   exercises: Object.fromEntries(EXERCISES.map(e => [e.id, {

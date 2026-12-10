@@ -59,6 +59,16 @@ Der Timer wechselt automatisch zum nächsten Schritt, mit kurzem Ton und Ansage.
 | **Zehen anheben** | Fußspitzen hoch, Fersen bleiben unten | ⚪ | Otago-Programm |
 | **Liegestütz an der Wand** | Körper gerade, Brust zur Wand | ⚪ | nur indirekt belegt |
 
+**Kugelhantel-Block** (optional, in den Einstellungen einschaltbar, Gewicht einstellbar, Voreinstellung 12 kg), vor allem für die Rückenmuskulatur:
+
+| Übung | Ausführung | Standard im Block | Evidenz |
+| --- | --- | :---: | --- |
+| **Kreuzheben mit Kugelhantel** | Hüftbeuge aus dem Stand bis Kniehöhe, Rücken gerade | ✅ | indirekt: Krafttraining bei Kreuzschmerz, Kreuzheben-RCT |
+| **Rudern einarmig mit Abstützung** | eine Hand am Halt, Hantel zur Hüfte ziehen, keine Rotation | ✅ | indirekt: Krafttraining bei Kreuz- und Nackenschmerz |
+| **Goblet Squat** | Hantel vor der Brust, Hocke nur so tief, wie der Rücken gerade bleibt | ⚪ | sehr schwach |
+
+Swings, Snatches und Get-ups sind bewusst nicht drin: Sie sind ballistisch oder enthalten Rotation.
+
 ✅ standardmäßig an · ⚪ optional, in den Einstellungen zuschaltbar
 
 Kriterien für die Auswahl: ohne Geräte machbar, neutrale Wirbelsäule, keine Rotation, kein Rundrücken, kein Hohlkreuz, keine Pressatmung. Übungen ohne Beleg sind nicht drin. Studien, Populationen, Effektgrößen und Schwächen stehen in **[docs/evidenz.md](docs/evidenz.md)**.
@@ -78,6 +88,7 @@ Kriterien für die Auswahl: ohne Geräte machbar, neutrale Wirbelsäule, keine R
 | **Einstellungen** | Durchgänge pro Tag, Dauer, Tempo, Pausen, Wiederholungen, Übungen an/aus, Atemrhythmus, Inhalt des Mini-Modus | ✅ |
 | **Sicherung** | Export und Import als JSON-Datei | ✅ |
 | **Erinnerung** | Lokale Erinnerung zu einer festen Uhrzeit | 🚧 |
+| **Kugelhantel-Block** | Optionaler Block für die Rückenmuskulatur mit einstellbarem Gewicht | ✅ |
 | **Mehr Übungen** | Weitere Übungen, sobald eine belastbare Studienlage gefunden ist | 🚧 |
 
 ✅ nutzbar · 🚧 geplant

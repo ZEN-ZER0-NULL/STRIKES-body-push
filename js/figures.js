@@ -55,7 +55,9 @@ const Figures = (() => {
     s += line(hip, shoulder, 'limb torso');
     s += circle(headC, L.head, 'head');
     // Arme
-    if (pose.hand) {
+    if (pose.noArms) {
+      // Arme zeichnet der Aufrufer
+    } else if (pose.hand) {
       const a = ik(shoulder, pose.hand, L.upper, L.fore, pose.elbowBend || 1);
       s += poly([shoulder, a.mid, a.end], 'limb arm');
     } else {
@@ -69,6 +71,10 @@ const Figures = (() => {
   const groundLine = `<line x1="10" y1="${GROUND}" x2="190" y2="${GROUND}" class="ground"/>`;
   const bar = (x = 126) => `<rect x="${x}" y="88" width="6" height="${GROUND - 88}" rx="3" class="prop"/>`;
   const wall = x => `<rect x="${x}" y="25" width="8" height="${GROUND - 25}" class="prop wallp"/>`;
+  // Kugelhantel: Griff an der Hand, Kugel darunter
+  const bellAt = (h, below = true) => below
+    ? `<path d="M${(h.x - 6).toFixed(1)} ${(h.y + 4).toFixed(1)} a6 6 0 0 1 12 0" class="kb-handle"/><circle cx="${h.x.toFixed(1)}" cy="${(h.y + 13).toFixed(1)}" r="9" class="kb"/>`
+    : `<circle cx="${h.x.toFixed(1)}" cy="${(h.y + 4).toFixed(1)}" r="9" class="kb"/>`;
   const ease = t => (1 - Math.cos(2 * Math.PI * t)) / 2; // 0 → 1 → 0 pro Wiederholung
 
   const renderers = {
@@ -107,6 +113,28 @@ const Figures = (() => {
       const b = sideBody({ ankle, shin: lean, thigh: -lean, torso: lean, hand: { x: wallX - 2, y: 88 }, elbowBend: 1 });
       return groundLine + wall(wallX) + b.svg;
     },
+    kbhinge(t) {
+      const k = ease(t);
+      const b = sideBody({ shin: lerp(2, 10, k), thigh: lerp(4, 38, k), torso: lerp(2, 62, k), noArms: true });
+      const hand = { x: b.shoulder.x + 1, y: b.shoulder.y + L.upper + L.fore - 1 };
+      return groundLine + `<line x1="${b.shoulder.x.toFixed(1)}" y1="${b.shoulder.y.toFixed(1)}" x2="${hand.x.toFixed(1)}" y2="${hand.y.toFixed(1)}" class="limb arm"/>` + bellAt(hand) + b.svg;
+    },
+    kbrow(t, side) {
+      const k = ease(t);
+      const b = sideBody({ shin: 8, thigh: 25, torso: 50, hand: { x: 151, y: 100 } });
+      const hang = { x: b.shoulder.x, y: b.shoulder.y + L.upper + L.fore - 2 };
+      const pulled = { x: b.hip.x + 22, y: b.hip.y + 2 };
+      const target = { x: lerp(hang.x, pulled.x, k), y: lerp(hang.y, pulled.y, k) };
+      const a = ik(b.shoulder, target, L.upper, L.fore, 1);
+      return groundLine + bar(150) + b.svg + poly([b.shoulder, a.mid, a.end], 'limb active') + bellAt(a.end) + sideLabel(side, 'Arm');
+    },
+    kbgoblet(t) {
+      const k = ease(t);
+      const b = sideBody({ shin: lerp(0, 28, k), thigh: lerp(0, 72, k), torso: lerp(4, 22, k), noArms: true });
+      const h = { x: b.shoulder.x + 14, y: b.shoulder.y + 18 };
+      const a = ik(b.shoulder, h, L.upper, L.fore, 1);
+      return groundLine + b.svg + poly([b.shoulder, a.mid, a.end], 'limb arm') + bellAt({ x: h.x + 4, y: h.y }, false);
+    },
     abduct(t, side) {
       const k = ease(t);
       return frontBody(lerp(0, 24, k), side);
@@ -136,9 +164,10 @@ const Figures = (() => {
     },
   };
 
-  function sideLabel(side) {
+  function sideLabel(side, word = 'Bein') {
     if (!side) return '';
-    return `<text x="12" y="16" class="fig-label">${side === 'L' ? 'linkes Bein' : 'rechtes Bein'}</text>`;
+    const adj = side === 'L' ? 'link' : 'recht';
+    return `<text x="12" y="16" class="fig-label">${word === 'Arm' ? adj + 'er Arm' : adj + 'es Bein'}</text>`;
   }
 
   // Frontansicht für seitliches Abspreizen. side 'L' = linkes Bein der Person bewegt sich, Halt an ihrer rechten Seite.

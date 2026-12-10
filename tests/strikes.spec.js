@@ -83,3 +83,14 @@ test("Offline nutzbar über den Service Worker, keine Cookies", async ({ page, c
   await expect(page.locator("#streakBanner")).toBeVisible();
   expect(await context.cookies()).toEqual([]);
 });
+
+test("Kugelhantel-Block nur, wenn eingeschaltet", async ({ page }) => {
+  await open(page);
+  await expect(page.locator("#routineList")).not.toContainText("Kugelhantel");
+  await page.click(".tabbar [data-view=settings]");
+  await page.locator('input[data-path="kbMode"]').check({ force: true });
+  await page.click(".tabbar [data-view=home]");
+  await expect(page.locator("#routineList")).toContainText("Kreuzheben mit Kugelhantel");
+  await expect(page.locator("#routineList")).toContainText("12 kg");
+  await expect(page.locator("#routineList")).not.toContainText("Goblet Squat");
+});

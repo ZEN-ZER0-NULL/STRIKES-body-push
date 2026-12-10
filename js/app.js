@@ -83,14 +83,16 @@ function buildSteps(mini) {
   const steps = [];
   const ergo = mini ? s.mini.ergoMinutes : s.ergoMinutes;
   if (ergo > 0) steps.push({ type: 'ergo', title: 'Ergometer', text: 'Locker treten, ruhiges Tempo. Du solltest dich dabei noch gut unterhalten können.', dur: Math.round(ergo * 60), figure: 'ergo', kicker: 'Aufwärmen' });
-  const ids = mini ? s.mini.exercises.filter(id => EXERCISES.some(e => e.id === id)) : EXERCISES.filter(e => s.exercises[e.id] && s.exercises[e.id].on).map(e => e.id);
+  const allowed = e => e && (e.block !== 'kb' || s.kbMode);
+  const ids = mini ? s.mini.exercises.filter(id => allowed(EXERCISES.find(e => e.id === id))) : EXERCISES.filter(e => allowed(e) && s.exercises[e.id] && s.exercises[e.id].on).map(e => e.id);
   ids.forEach(id => {
     const ex = EXERCISES.find(e => e.id === id);
     const cfg = s.exercises[id] || {};
     const dur = ex.mode === 'reps' ? (cfg.reps || ex.reps) * s.secPerRep : (cfg.seconds || ex.seconds);
-    const amount = ex.mode === 'reps' ? `${cfg.reps || ex.reps} Wiederholungen${ex.sides ? ' pro Seite' : ''}` : `${cfg.seconds || ex.seconds} Sekunden halten`;
+    const kg = ex.block === 'kb' ? ` · ${s.kbWeight} kg` : '';
+    const amount = (ex.mode === 'reps' ? `${cfg.reps || ex.reps} Wiederholungen${ex.sides ? ' pro Seite' : ''}` : `${cfg.seconds || ex.seconds} Sekunden halten`) + kg;
     if (s.restSeconds > 0) steps.push({ type: 'rest', title: 'Kurze Pause', next: ex, dur: s.restSeconds, kicker: 'Gleich' });
-    const base = { type: 'ex', ex, title: ex.name, text: ex.text, dur, figure: ex.figure, amount, reps: ex.mode === 'reps' ? (cfg.reps || ex.reps) : 0, kicker: 'Kraftblock' };
+    const base = { type: 'ex', ex, title: ex.name, text: ex.text, dur, figure: ex.figure, amount, reps: ex.mode === 'reps' ? (cfg.reps || ex.reps) : 0, kicker: ex.block === 'kb' ? 'Kugelhantel' : 'Kraftblock' };
     if (ex.sides) {
       steps.push(Object.assign({}, base, { side: 'L' }));
       steps.push({ type: 'switch', title: 'Seitenwechsel', ex, dur: s.switchSeconds, kicker: ex.name });
@@ -401,12 +403,18 @@ function renderSettings() {
   h += numField('Tempo pro Wiederholung', 'secPerRep', 2, 6, 1, 's');
   h += numField('Pause zwischen Übungen', 'restSeconds', 0, 60, 5, 's');
   h += numField('Pause beim Seitenwechsel', 'switchSeconds', 3, 15, 1, 's');
-  EXERCISES.forEach(e => {
+  const exBlock = e => {
     h += `<div class="ex-set"><div class="ex-head"><div class="mini-fig">${Figures.still(e.figure, 0.5, e.sides ? 'L' : null)}</div>${toggleField(e.name, `exercises.${e.id}.on`)}</div>`;
     h += e.mode === 'reps' ? numField(`Wiederholungen${e.sides ? ' pro Seite' : ''}`, `exercises.${e.id}.reps`, 3, 30) : numField('Haltedauer', `exercises.${e.id}.seconds`, 10, 120, 5, 's');
     if (e.evidence === 'pushup') h += '<p class="hint">Optional: nur indirekte Evidenz (siehe docs/evidenz.md).</p>';
     h += '</div>';
-  });
+  };
+  EXERCISES.filter(e => e.block !== 'kb').forEach(exBlock);
+  h += '<h3>Kugelhantel (optional)</h3>';
+  h += toggleField('Kugelhantel-Block', 'kbMode');
+  h += '<p class="hint">Mit Gewicht in den Händen gibt es weniger Halt. Nur einschalten, wenn freies Stehen sicher klappt. Die Belege sind schwächer als für den Grundblock (siehe docs/evidenz.md).</p>';
+  h += numField('Gewicht', 'kbWeight', 2, 40, 2, 'kg');
+  EXERCISES.filter(e => e.block === 'kb').forEach(exBlock);
   h += '<h3>Abschluss: Atmung</h3>';
   h += numField('Dauer', 'breathSeconds', 0, 300, 10, 's');
   h += numField('Einatmen', 'breathIn', 2, 8, 1, 's');
